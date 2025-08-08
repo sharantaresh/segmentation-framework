@@ -1,0 +1,41 @@
+model:
+  name: "unet"  # Options: unet, fpn, deeplabv3
+  backbone: "sononet"  # Options: sononet, resnet18, resnet34, efficientnet
+  in_channels: 3
+  num_classes: 1
+
+training:
+  batch_size: 16
+  epochs: 100
+  learning_rate: 0.001
+  optimizer: "adam"
+  scheduler: "cosine"
+  checkpoint_dir: "checkpoints"
+  resume_from: null
+  val_interval: 1
+
+loss:
+  functions: ["dice", "cross_entropy", "focal"]
+  weights: [0.4, 0.4, 0.2]
+
+data:
+  train_image_dir: "data/train/images"
+  train_mask_dir: "data/train/masks"
+  val_image_dir: "data/val/images"
+  val_mask_dir: "data/val/masks"
+  num_workers: 4
+  input_size: [256, 256]
+
+augmentation:
+  enabled: true
+  transforms:
+    - "RandomRotation"
+    - "RandomFlip"
+    - "RandomBrightness"
+    - "RandomContrast"
+  probability: 0.5
+
+logging:
+  wandb: true
+  project_name: "segmentation"
+  log_interval: 10
